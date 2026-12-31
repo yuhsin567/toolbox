@@ -36,7 +36,7 @@ Open `index.html` in a current browser, or serve this folder with any static fil
 | 24 | HTML entity decoder | Decodes common named entities and numeric references. | Supports amp, lt, gt, quot, apos, nbsp, decimal and hexadecimal numeric references. |
 | 25 | Regex tester | Lists JavaScript regular expression matches, indexes, and capture groups. | Uses browser JavaScript regex; pathological patterns can consume significant time. |
 | 26 | UUID generator | Generates version 4 UUIDs with browser cryptographic randomness. | Requires browser `crypto.randomUUID`; maximum 100 per run. |
-| 27 | Passphrase generator | Generates random passwords from letters/digits and optional symbols. | 8–128 characters, up to 20 outputs; modulo selection has tiny bias. Protect the device and clipboard. |
+| 27 | Password generator | Generates random passwords from letters/digits and optional symbols. | 8–128 characters, up to 20 outputs; modulo selection has tiny bias. Protect the device and clipboard. |
 | 28 | Unix timestamp | Converts seconds/milliseconds to dates or a date to Unix time. | Short numeric input (10 digits or less) is interpreted as seconds; output date uses UTC and local display. |
 | 29 | Query string parser | Shows decoded query parameter pairs from a query or absolute URL. | Syntax parsing only; repeated keys are listed separately. |
 | 30 | Query string builder | Encodes one key=value pair per input line. | One pair per line; embedded newlines are not supported in a value. |
