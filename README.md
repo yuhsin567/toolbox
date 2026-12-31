@@ -4,7 +4,7 @@ A compact set of 50 useful tools that run in your browser. The site is a static 
 
 ## Run locally
 
-Open `index.html` in a current browser, or serve this folder with any static file server. There is no build step or package install. All tool code is in `app.js`; styling and markup are in `styles.css` and `index.html`.
+Open `index.html` in a current browser, or serve this folder with any static file server. There is no build step or package install. Run `node scripts/verify.mjs` for the local checks. Tool code is in `app.js`, translations are in `i18n.js`, and styling and markup are in `styles.css`, `language.css`, and `index.html`.
 
 ## Tool catalog and limits
 
@@ -34,7 +34,7 @@ Open `index.html` in a current browser, or serve this folder with any static fil
 | 22 | Tip & split calculator | Computes tip, total, and equal share per person. | No tax, rounding allocation, or per-person custom split. |
 | 23 | HTML entity encoder | Encodes HTML-sensitive characters in text. | Intended for text nodes; context-specific HTML escaping may differ. |
 | 24 | HTML entity decoder | Decodes common named entities and numeric references. | Supports amp, lt, gt, quot, apos, nbsp, decimal and hexadecimal numeric references. |
-| 25 | Regex tester | Lists JavaScript regular expression matches, indexes, and capture groups. | Uses browser JavaScript regex; pathological patterns can consume significant time. |
+| 25 | Regex tester | Lists JavaScript regular expression matches, indexes, and capture groups. | Pattern max 128 characters; input max 4,096 characters; at most four quantifiers; rejects backreferences, lookarounds, and quantified groups. This reduces but cannot prove away runtime risk for every pattern. |
 | 26 | UUID generator | Generates version 4 UUIDs with browser cryptographic randomness. | Requires browser `crypto.randomUUID`; maximum 100 per run. |
 | 27 | Password generator | Generates random passwords from letters/digits and optional symbols. | 8–128 characters, up to 20 outputs; modulo selection has tiny bias. Protect the device and clipboard. |
 | 28 | Unix timestamp | Converts seconds/milliseconds to dates or a date to Unix time. | Short numeric input (10 digits or less) is interpreted as seconds; output date uses UTC and local display. |
@@ -63,9 +63,13 @@ Open `index.html` in a current browser, or serve this folder with any static fil
 
 ## Privacy and security
 
-Tool inputs are processed in the page in your browser. The app makes no network requests and does not store tool inputs. File hashing and metadata tools use the selected local file. Clipboard use, downloads, and printing are browser/OS features that happen only when you request them. The page includes a restrictive Content Security Policy with `connect-src 'none'` and no remote assets.
+Tool inputs are processed in the page in your browser. The app has no upload, analytics, or API path and does not store tool inputs. GitHub Pages and its delivery infrastructure can still observe ordinary page request metadata, such as IP address and timing. File hashing reads the selected local file. Clipboard use and downloads are browser/OS features that happen only when you request them. The page includes a restrictive Content Security Policy with `connect-src 'none'` and no remote assets.
 
-Client-side processing lowers exposure but does not guarantee zero security risk. Browser extensions, a compromised device or hosting account, malicious changes to the served site, someone viewing your screen, or unsafe handling after copying/downloading can expose information. Keep your browser and hosting credentials updated and protected. Do not enter secrets that must never be present on this device.
+Client-side processing lowers exposure but does not guarantee zero security risk. Browser extensions, a compromised device or hosting account, malicious changes to the served site, someone viewing your screen, or unsafe handling after copying/downloading can expose information. The host also sees routine request metadata. Keep your browser and hosting credentials updated and protected. Do not enter secrets that must never be present on this device.
+
+## Language and state
+
+The fresh-load default is Traditional Chinese. Use the top-right toggle to switch between Traditional Chinese and English while the page is open. The selection is held in memory for the current page only and resets to Traditional Chinese after reload. Switching languages keeps the active tool, entered form values, selected file, search text, and current result in place.
 
 ## Free GitHub Pages deployment
 
