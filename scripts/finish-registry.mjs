@@ -1,4 +1,14 @@
-import{readFileSync,writeFileSync}from'node:fs';import{runInNewContext}from'node:vm';import{execFileSync}from'node:child_process';const p=new URL('../new-tools.js',import.meta.url),w={};runInNewContext(readFileSync(p,'utf8'),{window:w});const r=w.NEW_TOOL_REGISTRY,total=50+r.length;if(total!==200||new Set(r.map(x=>x.id)).size!==r.length)throw Error('registry must yield exactly 200 unique total tools');
-const base=execFileSync('git',['show','HEAD:README.md']).toString('utf8'),pos=base.indexOf('| 50 | File SHA-256 |'),end=base.indexOf('\n',pos);writeFileSync(new URL('../README.md',import.meta.url),base.slice(0,end+1)+r.map((x,i)=>'| '+(51+i)+' | '+x.name+' | '+x.description+' | '+x.zh+' / '+x.zhDescription+' |').join('\n')+'\n'+base.slice(end+1),'utf8');
-let v=readFileSync(new URL('./verify-all.mjs',import.meta.url),'utf8').replace(/tools\.length!==\d+/,'tools.length!==200').replace(/size!==\d+/,'size!==200').replace(/rows\.length!==\d+/,'rows.length!==200').replace(/Object\.keys\(locale\.tools\)\.length!==\d+/,'Object.keys(locale.tools).length!==200').replace(/\d+ valid tool runs/,'200 valid tool runs').replace(/\d+ bilingual tool entries/,'200 bilingual tool entries');writeFileSync(new URL('./verify-all.mjs',import.meta.url),v,'utf8');
-let a=readFileSync(new URL('../app.js',import.meta.url),'utf8').replace(/Expected \d+ tools, found/,'Expected 200 tools, found');writeFileSync(new URL('../app.js',import.meta.url),a,'utf8');let i=readFileSync(new URL('../i18n.js',import.meta.url),'utf8').replace(/Search \d+/,'Search 200').replace(/\d+ tools/,'200 tools').replace(/\d+ 款工具/g,'200 款工具').replace(/搜尋 \d+/g,'搜尋 200');writeFileSync(new URL('../i18n.js',import.meta.url),i,'utf8');
+import {readFileSync,writeFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {execFileSync} from 'node:child_process';
+const registryWindow={};runInNewContext(readFileSync(new URL('../new-tools.js',import.meta.url),'utf8'),{window:registryWindow});
+const registry=registryWindow.NEW_TOOL_REGISTRY,total=50+registry.length;
+if(total!==1000||new Set(registry.map(x=>x.id)).size!==registry.length)throw Error(`registry requires 1000 total unique tools, got ${total}`);
+let base=execFileSync('git',['show','HEAD:README.md']).toString('utf8');base=base.replace('# Toolbox 200','# Toolbox 1000').replace('A compact set of 200 useful tools','A collection of 1000 useful tools').replaceAll('toolbox50','toolbox').replaceAll('Toolbox 50','Toolbox').replace('Settings ??Pages','Settings → Pages').replace('https://<owner>.github.io/toolbox/','https://yuhsin567.github.io/toolbox/');
+const numbered=[...base.matchAll(/^\|\s*(\d+)\s*\|[^\n]*$/gm)];
+const row50=numbered.find(m=>Number(m[1])===50),last=numbered.at(-1);
+if(!row50||!last)throw Error('README numbered table boundaries not found');
+const prefix=base.slice(0,row50.index+row50[0].length)+'\n';
+const suffix=base.slice(last.index+last[0].length).replace(/^\r?\n/,'');
+const rows=registry.map((x,i)=>`| ${51+i} | ${x.name} | ${x.description} | ${x.zh} / ${x.zhDescription} |`).join('\n');
+writeFileSync(new URL('../README.md',import.meta.url),prefix+rows+'\n'+suffix,'utf8');
